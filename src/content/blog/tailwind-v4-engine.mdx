@@ -1,0 +1,67 @@
+---
+title: "무스타일로 깨지고, 요소가 넘쳐 터지고 — Tailwind v4 엔진을 한 모델로 이해하기"
+description: "새 패키지를 소비했더니 컴포넌트가 통째로 무스타일. typecheck는 멀쩡히 통과. 별개로 포털 UI는 w-full+padding에 넘쳐 터졌고요. 따로 외우던 두 버그가 사실은 'Tailwind = 생성 + 리셋' 하나의 이야기였어요."
+category: debug
+tags: ["Tailwind", "CSS", "pnpm", "모노레포", "삽질"]
+date: 2026-07-28
+draft: false
+---
+
+## 문제
+
+버그가 두 개 있었어요. 처음엔 완전히 별개인 줄 알았습니다.
+
+1. 새로 만든 `@spoon/*` 패키지를 처음 가져다 썼더니, 그 컴포넌트가 **통째로 무스타일**로 깨졌어요. 스티커가 세로로 주욱 늘어지고.. 근데 이상한 건 `typecheck` 랑 `test` 는 다 통과했다는 거예요. 어떻게 이게 가능한지 몰랐어요.
+2. 별개로, `.tw-scope` 바깥의 포털 UI에 `w-full` 이랑 padding을 같이 줬더니 요소가 컨테이너를 **넘쳐서 터졌어요.**
+
+한동안 이 둘을 그냥 각각의 규칙으로 외우고만 있었어요. "새 패키지 쓸 땐 뭔가 한 줄 넣어야 한다", "스코프 밖에선 w-full 조심" 이런 식으로요. 근데 왜인지는 몰랐죠.
+
+## 원인 1: Tailwind는 소스를 "텍스트로 스캔"한다
+
+Tailwind v4는 소스 파일을 **plain text로 스캔**해서, 클래스처럼 생긴 **완전한 문자열**만 골라 CSS를 생성해요 (JIT / on-demand). 뒤집으면 이거예요 — **스캔 안 된 파일의 클래스는, Tailwind 입장에선 존재하지 않는 거예요.** CSS가 아예 안 만들어지니까 무스타일이 되는 거죠.
+
+그럼 `typecheck` 랑 `test` 는 왜 통과했냐. **걔들은 클래스명이 실제로 CSS로 생성됐는지를 안 보거든요.** `className="flex"` 라는 문자열이 타입상 문제없고 렌더링 로직도 맞으면 그냥 통과예요. 스타일 생성 여부는 검사 범위 밖이었어요.
+
+핵심은 왜 스캔이 안 됐냐인데요.
+
+- `node_modules` 는 성능상 **기본적으로 스캔에서 제외**돼요.
+- 그런데 pnpm 워크스페이스 패키지는 `node_modules/@spoon/*` 에 **심링크**로 걸려 있어요. → 그래서 제외 대상에 딱 걸린 거예요.
+- 해결은 `@source "..."` 로 그 경로를 **명시적으로 등록**해주는 것. 새 패키지 쓸 때마다 습관처럼 넣던 그 한 줄이 사실 이거였어요.
+
+동적으로 클래스를 조합하는 것도 같은 이유로 안 돼요.
+
+```jsx
+// ❌ 소스에 완전한 문자열이 없어서 CSS가 안 생김
+<div className={`text-${color}-600`} />
+
+// ✅ 완전한 클래스명을 정적으로
+<div className={color === 'red' ? 'text-red-600' : 'text-blue-600'} />
+```
+
+## 원인 2: Preflight를 생략하면 content-box로 남는다
+
+두 번째 버그(넘쳐 터짐)는 **Preflight** 문제였어요. Preflight는 Tailwind의 base 리셋인데, 모든 요소에 `box-sizing: border-box` 를 깔아줘요.
+
+그런데 저희 `main-web` 은 레거시 box-sizing이 섞여 있어서, **preflight import를 일부러 생략**하고 border-box를 `.tw-scope` 안에만 한정해뒀어요. 그러니까 스코프 바깥은 브라우저 기본값인 `content-box` 로 남아 있는 거예요. content-box에선 `w-full`(width 100%)에 padding을 더하면 그만큼 밖으로 삐져나가죠. → 넘쳐 터짐.
+
+대조군도 있었어요. `apps/spoon` 이나 `live-studio` 는 `@import "tailwindcss"` 를 통짜로 쓰거든요. 그럼 Preflight가 포함되니까 안 터져요. 같은 코드인데 프로젝트마다 결과가 달랐던 이유가 여기 있었어요.
+
+## 하나의 모델로 묶기
+
+정리하고 나니 두 버그가 사실 하나의 이야기더라고요.
+
+> **Tailwind 엔진 = 생성(JIT 스캔 · `@source`) + 리셋(Preflight · border-box)**
+
+- **무스타일** = 생성 단계 누락 (스캔이 안 돼서 CSS 자체가 없음)
+- **content-box 넘침** = 리셋 단계 생략 (Preflight를 뺐더니 box-sizing이 기본값)
+
+따로 외우던 두 규칙이 "생성 + 리셋"이라는 한 축으로 딱 정리됐어요. 이렇게 묶이고 나니 앞으로 리뷰에서 뭘 봐야 하는지도 명확해졌습니다.
+
+- 새 `@spoon` 패키지를 소비하는 PR → `globals.css` 에 `@source` 가 들어갔는지 확인
+- `.tw-scope` 밖 UI → border-box를 보장하거나, `w-full` + padding 조합을 피하기
+
+## 한 줄 회고
+
+증상 두 개를 규칙 두 개로 외우고 있을 땐, 새로운 변종이 나올 때마다 또 당황했을 거예요. 근데 "생성하고, 리셋한다"는 엔진의 그림 하나를 잡으니까 둘이 같은 뿌리에서 나온 거였더라고요. 프레임워크가 *무엇을 하는지* 를 모델로 이해하면, 개별 삽질들이 알아서 제자리를 찾아가는 것 같아요.
+
+> 참고: [Detecting classes in source files](https://tailwindcss.com/docs/detecting-classes-in-source-files) · [Preflight](https://tailwindcss.com/docs/preflight)
