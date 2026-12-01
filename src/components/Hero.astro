@@ -158,6 +158,7 @@
       uTime: { value: 0 },
       uPx: { value: 450 }, // 월드 1단위가 차지하는 픽셀 수
       uReduced: { value: reduced ? 1 : 0 },
+      uWarp: { value: 0 }, // 글자 왜곡 세기: 마우스를 움직이는 동안만 켜진다
       uTex: { value: textTex },
     };
 
@@ -277,17 +278,32 @@
       return { w, h };
     }
     const textMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1),
+      new THREE.PlaneGeometry(1, 1, 180, 90),
       new THREE.ShaderMaterial({
         ...flat,
         uniforms,
         vertexShader: /* glsl */ `
+          uniform vec2 uOrb;
+          uniform float uTime;
+          uniform float uWarp;
+          uniform float uReduced;
           varying vec2 vUv;
           varying vec2 vPos;
+          varying float vInfl;
           void main() {
             vUv = uv;
-            vPos = (modelMatrix * vec4(position, 1.0)).xy;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            // 월드 좌표에서 마우스(빛 구슬) 근처를 밀어내며 일렁이게 한다.
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vec2 diff = wp.xy - uOrb;
+            float d = length(diff);
+            float infl = uWarp / (1.0 + d * d * 9.0);
+            vec2 dir = diff / (d + 0.0001);
+            float ripple = sin(d * 22.0 - uTime * 4.0) * (1.0 - uReduced);
+            wp.xy += dir * infl * 0.05;
+            wp.xy += vec2(-dir.y, dir.x) * infl * ripple * 0.009;
+            vPos = wp.xy;
+            vInfl = infl;
+            gl_Position = projectionMatrix * viewMatrix * wp;
           }
         `,
         fragmentShader: /* glsl */ `
@@ -295,8 +311,14 @@
           uniform vec2 uOrb;
           varying vec2 vUv;
           varying vec2 vPos;
+          varying float vInfl;
           void main() {
-            float a = texture2D(uTex, vUv).a;
+            // 왜곡 강도에 비례한 RGB split → "찢어짐" 질감
+            vec2 off = vec2(vInfl * 0.012, 0.0);
+            float r = texture2D(uTex, vUv + off).a;
+            float g = texture2D(uTex, vUv).a;
+            float b = texture2D(uTex, vUv - off).a;
+            float a = max(r, max(g, b));
             if (a < 0.02) discard;
             float d2 = dot(vPos - uOrb, vPos - uOrb);
             float l = 1.0 / (1.0 + d2 * 7.0);
@@ -304,6 +326,11 @@
             vec3 lit = vec3(1.0, 0.95, 0.84);
             vec3 col = mix(dim, lit, clamp(l * 1.5, 0.0, 1.0));
             col += vec3(1.0, 0.85, 0.6) * exp(-d2 * 10.0) * 0.22;
+            vec3 purple = vec3(0.717, 0.674, 0.988); // #B7ACFC
+            // 보라 기운은 마우스 바로 근처에만 살짝 (전체가 물들면 빛이 비추는 느낌이 사라진다)
+            col = mix(col, purple, clamp(vInfl * exp(-d2 * 30.0) * 0.6, 0.0, 0.5));
+            // 글자 안쪽은 그대로, 가장자리에서만 R/G/B가 어긋나 보이게 한다
+            col *= vec3(r, g, b) / max(a, 0.001);
             gl_FragColor = vec4(col, a);
           }
         `,
@@ -561,6 +588,10 @@
       orb.x += orbVel.x * dt;
       orb.y += orbVel.y * dt;
       uniforms.uOrb.value.copy(orb);
+
+      // 마우스(또는 터치)가 최근에 움직였을 때만 글자가 왜곡되고, 멈추면 서서히 제자리로 돌아온다.
+      const warpGoal = performance.now() - lastMove < IDLE_AFTER ? 1 : 0;
+      uniforms.uWarp.value += (warpGoal - uniforms.uWarp.value) * Math.min(1, dt * 3);
 
       if (!reduced) {
         stepDust(dt, T);
