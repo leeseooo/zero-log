@@ -2,7 +2,8 @@
 // 인터랙티브 hero: "삽질" 컨셉.
 // "ZERO LOG"는 제자리에 고정하고, 마우스를 따라다니는 빛 구슬이 비추는 곳만 선명해진다.
 // 공중의 먼지는 빛 근처에서 반짝이며 밀려나고, 마우스를 빨리 움직이면 흙덩이가 튀었다 가라앉는다.
-// 소개 문구("삽질은 성장의 어머니")는 한 글자씩 흩어져 배경에 떠다니고, 마우스에 밀려 움직인다.
+// 소개 문구("삽질은 성장의 어머니")는 한 글자씩 흩어져 배경에 떠다니고, 빛의 소용돌이에 묵직하게 휘감겨 움직인다.
+// 고정된 소개 문구는 WebGL 폴백일 때만 보인다.
 // Three.js는 hero에서만 로드.
 ---
 
@@ -12,11 +13,9 @@
   <!-- 폴백 & SEO용 실제 텍스트. JS가 붙으면 시각적으로 숨김. -->
   <div class="hero-fallback" id="hero-fallback">
     <h1 class="display hero-title">ZERO<br />LOG</h1>
+    <p class="hero-sub">삽질은 성장의 어머니</p>
   </div>
 
-  <p class="hero-sub">
-    삽질은 성장의 어머니
-  </p>
   <div class="hero-scroll" aria-hidden="true">↓ scroll</div>
 </section>
 
@@ -55,8 +54,6 @@
     visibility: hidden;
   }
   .hero-sub {
-    position: relative;
-    z-index: 2;
     margin-top: 2rem;
     max-width: 34ch;
     color: var(--color-muted);
@@ -460,13 +457,13 @@
         const inText = Math.abs(nx) < 0.4 && Math.abs(ny) < 0.62;
         let crowded = false;
         for (let j = 0; j < i; j++) {
-          if (Math.hypot(nx - gNorm[j * 2], (ny - gNorm[j * 2 + 1]) * 1.4) < 0.3) crowded = true;
+          if (Math.hypot(nx - gNorm[j * 2], (ny - gNorm[j * 2 + 1]) * 1.4) < 0.24) crowded = true;
         }
         if (!inText && !crowded) break;
       }
       gNorm[i * 2] = nx;
       gNorm[i * 2 + 1] = ny;
-      gSize[i] = 0.1 + Math.random() * 0.06;
+      gSize[i] = 0.058 + Math.random() * 0.032; // 작게, 묵직하게
       gAngle[i] = (Math.random() - 0.5) * 0.9;
       gSeed[i] = Math.random();
       gCell[i] = i;
@@ -657,7 +654,7 @@
       const ovx = orbVel.x;
       const ovy = orbVel.y;
       const speed = Math.min(Math.hypot(ovx, ovy), 6);
-      const R = 0.3;
+      const R = 0.46;
       for (let i = 0; i < DUST_N; i++) {
         const k = i * 3;
         const h = i * 2;
@@ -677,8 +674,9 @@
           const r = Math.sqrt(r2) + 1e-4;
           const f = 1 - r / R;
           const push = f * f * 14; // 빛 구슬이 먼지를 밀어낸다
-          ax += (dx / r) * push + ovx * f * 2.2 - (dy / r) * speed * f * 1.2;
-          ay += (dy / r) * push + ovy * f * 2.2 + (dx / r) * speed * f * 1.2;
+          const swirl = (4 + speed * 1.6) * f; // 빛 둘레를 반시계로 휘감는 힘
+          ax += (dx / r) * push + ovx * f * 2.2 - (dy / r) * swirl;
+          ay += (dy / r) * push + ovy * f * 2.2 + (dx / r) * swirl;
         }
         vx += ax * dt;
         vy += ay * dt;
@@ -695,13 +693,14 @@
       dustPosAttr.needsUpdate = true;
     }
 
-    // 글자는 제자리 근처에서 둥둥 떠 있다가, 빛과 마우스에 밀려 이리저리 떠다닌다.
+    // 글자는 제자리 근처에서 둥둥 떠 있다가, 빛의 소용돌이에 휘말려 빙글 돌며 끌려가고,
+    // 빛이 멀어지면 천천히 제자리로 돌아온다.
     function stepGlyphs(dt: number, t: number) {
       const ox = orb.x;
       const oy = orb.y;
       const ovx = orbVel.x;
       const ovy = orbVel.y;
-      const R = 0.5;
+      const R = 0.8;
       for (let i = 0; i < GLYPH_N; i++) {
         const k = i * 3;
         const h = i * 2;
@@ -710,11 +709,11 @@
         const y = gPos[k + 1];
         let vx = gVel[h];
         let vy = gVel[h + 1];
-        const hx = gHome[h] + Math.sin(t * 0.22 + s * 40) * 0.07;
-        const hy = gHome[h + 1] + Math.cos(t * 0.19 + s * 55) * 0.06;
-        // 약한 스프링(멀리 밀려도 천천히 돌아온다) + 느슨한 감쇠(오래 떠다닌다)
-        let ax = (hx - x) * 0.7 - vx * 0.5;
-        let ay = (hy - y) * 0.7 - vy * 0.5;
+        const hx = gHome[h] + Math.sin(t * 0.2 + s * 40) * 0.07;
+        const hy = gHome[h + 1] + Math.cos(t * 0.17 + s * 55) * 0.06;
+        // 약한 스프링(멀리 끌려가도 천천히 돌아온다) + 느슨한 감쇠(휘말리면 한동안 돈다)
+        let ax = (hx - x) * 0.6 - vx * 0.7;
+        let ay = (hy - y) * 0.6 - vy * 0.7;
         const dx = x - ox;
         const dy = y - oy;
         const r2 = dx * dx + dy * dy;
@@ -722,16 +721,25 @@
         if (r2 < R * R) {
           const r = Math.sqrt(r2) + 1e-4;
           const f = 1 - r / R;
-          ax += (dx / r) * f * f * 26 + ovx * f * 5;
-          ay += (dy / r) * f * f * 26 + ovy * f * 5;
-          torque = (ovx * (dy / r) - ovy * (dx / r)) * f * 5;
+          const f2 = f * f * (3 - 2 * f); // 가장자리에서 부드럽게 붙는 곡선
+          // 빛 둘레를 반시계로 휘감는 힘(소용돌이) + 안쪽으로 살짝 끌어당김 + 빛이 움직인 방향으로 딸려감
+          const swirl = 6 * f2;
+          ax += (-dy / r) * swirl - (dx / r) * f2 * 1.2 + ovx * f2 * 3;
+          ay += (dx / r) * swirl - (dy / r) * f2 * 1.2 + ovy * f2 * 3;
+          // 너무 가까우면 빛 구슬 위로 겹치지 않게 밀어낸다
+          if (r < 0.14) {
+            const p = (1 - r / 0.14) * 3.5;
+            ax += (dx / r) * p;
+            ay += (dy / r) * p;
+          }
+          torque = (swirl * 0.9 + (ovx * (dy / r) - ovy * (dx / r)) * f2) * 0.8;
         }
         vx += ax * dt;
         vy += ay * dt;
         const v = Math.hypot(vx, vy);
-        if (v > 2.4) {
-          vx *= 2.4 / v;
-          vy *= 2.4 / v;
+        if (v > 2) {
+          vx *= 2 / v;
+          vy *= 2 / v;
         }
         let nx = x + vx * dt;
         let ny = y + vy * dt;
@@ -750,7 +758,7 @@
         gVel[h] = vx;
         gVel[h + 1] = vy;
         // 회전: 흔들리는 추처럼 제 각도로 돌아온다
-        gSpin[i] += (torque - gAngle[i] * 2.2 - gSpin[i] * 0.9) * dt;
+        gSpin[i] += (torque - gAngle[i] * 1.8 - gSpin[i] * 1.0) * dt;
         gAngle[i] += gSpin[i] * dt;
       }
       gPosAttr.needsUpdate = true;
@@ -764,10 +772,10 @@
 
       // 한동안 마우스가 없으면 빛이 혼자 천천히 글자 위를 훑는다.
       if (!reduced && performance.now() - lastMove > IDLE_AFTER) {
-        target.set(Math.cos(T * 0.45) * aspect * 0.3, Math.sin(T * 0.6) * 0.22 + 0.02);
+        target.set(Math.cos(T * 0.45) * aspect * 0.32, Math.sin(T * 0.6) * 0.24 + 0.02);
       }
 
-      // 스프링으로 부드럽게 따라가는 빛 구슬
+      // 마우스에 바로 붙어 따라오는 빛의 소용돌이 중심
       const K = 48;
       const C = 9;
       orbVel.x += ((target.x - orb.x) * K - orbVel.x * C) * dt;

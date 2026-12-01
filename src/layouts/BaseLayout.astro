@@ -105,5 +105,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         }
       }
     </style>
+
+    <script>
+      // 지금 있는 페이지로 가는 헤더 링크는 이동하지 않는다.
+      // (같은 URL을 다시 불러오면 대문 로고가 깜빡인다. 위로 스크롤만 한다.)
+      document.querySelector('.site-header')?.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
+        if (!a || a.target === '_blank') return;
+        const to = new URL(a.href, location.href);
+        const same =
+          to.origin === location.origin &&
+          to.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '') &&
+          to.search === location.search &&
+          !to.hash;
+        if (!same) return;
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
   </body>
 </html>
