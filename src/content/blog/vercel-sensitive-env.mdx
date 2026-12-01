@@ -25,6 +25,8 @@ Vercel 보안 사고 소식을 계기로 환경 변수 저장 방식을 다시 �
 - **예시:** `AWS_SECRET_ACCESS_KEY`, `DB_PASSWORD`, `STRIPE_API_KEY`
 - **보안성:** 이번 사고에서도 이 영역 값들은 암호화 덕분에 공격자가 쉽게 가져가기 어려웠을 거라고 평가받아요.
 
+![Non-sensitive 변수는 값이 그대로 보이고 Sensitive 변수는 가려지는 비교](/img/blog/vercel-env-compare.svg)
+
 ## 한눈에 비교
 
 | 구분 | Non-sensitive (Plaintext) | Sensitive (Secret) |

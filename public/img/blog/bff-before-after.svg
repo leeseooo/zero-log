@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="BFF가 있을 때는 브라우저가 BFF를 거쳐 외부 API를 호출하고 네트워크 탭에는 BFF 호출만 보인다. 걷어낸 뒤에는 외부 API를 직접 호출하고 세션 API만 BFF로 남는다.">
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff8a8a"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7ee0a1"/>
+    </marker>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b7acfc"/>
+    </marker>
+    <style>
+      text{font-family:'Apple SD Gothic Neo','Noto Sans KR','Pretendard',system-ui,sans-serif}
+      .box{fill:#111;stroke:#444;stroke-width:1.5}
+      .badbox{fill:#1c1111;stroke:#ff8a8a;stroke-width:1.8}
+      .hot{fill:#16131f;stroke:#b7acfc;stroke-width:1.8}
+      .t{fill:#fff;font-size:15px;font-weight:700}
+      .s{fill:#9e9e9e;font-size:13px}
+      .rl{fill:#ff8a8a;font-size:15px;font-weight:800}
+      .gl{fill:#7ee0a1;font-size:15px;font-weight:800}
+      .bad{fill:#ff8a8a;font-size:13px}
+      .good{fill:#7ee0a1;font-size:13px}
+      .pur{fill:#b7acfc;font-size:13px}
+    </style>
+  </defs>
+  <rect width="720" height="360" rx="14" fill="#0c0c0c" stroke="#1c1c1c"/>
+
+  <!-- AS-IS -->
+  <text class="rl" x="30" y="38">AS-IS</text>
+  <rect class="box" x="30" y="54" width="160" height="72" rx="12"/>
+  <text class="t" x="110" y="86" text-anchor="middle">브라우저 / RSC</text>
+  <text class="s" x="110" y="108" text-anchor="middle">tanstack-query</text>
+
+  <rect class="badbox" x="280" y="54" width="160" height="72" rx="12"/>
+  <text class="t" x="360" y="86" text-anchor="middle">BFF API Route</text>
+  <text class="s" x="360" y="108" text-anchor="middle">그냥 전달만 함</text>
+
+  <rect class="box" x="530" y="54" width="160" height="72" rx="12"/>
+  <text class="t" x="610" y="96" text-anchor="middle">외부 API</text>
+
+  <line x1="190" y1="90" x2="278" y2="90" stroke="#ff8a8a" stroke-width="1.8" marker-end="url(#r)"/>
+  <line x1="440" y1="90" x2="528" y2="90" stroke="#ff8a8a" stroke-width="1.8" marker-end="url(#r)"/>
+  <text class="bad" x="360" y="150" text-anchor="middle">네트워크 탭엔 이 호출만 보임, 홉 하나 더</text>
+
+  <line x1="30" y1="178" x2="690" y2="178" stroke="#1f1f1f" stroke-width="1.5"/>
+
+  <!-- TO-BE -->
+  <text class="gl" x="30" y="214">TO-BE</text>
+  <rect class="box" x="30" y="230" width="160" height="72" rx="12"/>
+  <text class="t" x="110" y="262" text-anchor="middle">브라우저 / RSC</text>
+  <text class="s" x="110" y="284" text-anchor="middle">fetcher 분리</text>
+
+  <rect class="box" x="530" y="230" width="160" height="72" rx="12"/>
+  <text class="t" x="610" y="272" text-anchor="middle">외부 API</text>
+
+  <line x1="190" y1="266" x2="528" y2="266" stroke="#7ee0a1" stroke-width="1.8" marker-end="url(#g)"/>
+  <text class="good" x="360" y="256" text-anchor="middle">직접 호출</text>
+
+  <rect class="hot" x="280" y="298" width="160" height="48" rx="12"/>
+  <text class="t" x="360" y="320" text-anchor="middle">/api/session</text>
+  <text class="pur" x="360" y="338" text-anchor="middle">쿠키 토큰만 BFF</text>
+
+  <path d="M110 302 V322 H278" fill="none" stroke="#b7acfc" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#p)"/>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="Tailwind 엔진은 생성과 리셋 두 단계다. 생성 단계에서는 node_modules 심링크가 스캔에서 빠져 무스타일이 되고 @source로 해결한다. 리셋 단계에서는 Preflight를 생략하면 content-box라 w-full과 padding이 넘친다.">
+  <defs>
+    <style>
+      text{font-family:'Apple SD Gothic Neo','Noto Sans KR','Pretendard',system-ui,sans-serif}
+      .card{fill:#111;stroke:#444;stroke-width:1.5}
+      .t{fill:#fff;font-size:15px;font-weight:700}
+      .h{fill:#fff;font-size:17px;font-weight:800}
+      .s{fill:#9e9e9e;font-size:13px}
+      .tx{fill:#e6e6e6;font-size:13.5px}
+      .m{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+      .rl{fill:#ff8a8a;font-size:13px;font-weight:800}
+      .pl{fill:#b7acfc;font-size:13px;font-weight:800}
+      .gl{fill:#7ee0a1;font-size:13px;font-weight:800}
+    </style>
+  </defs>
+  <rect width="720" height="440" rx="14" fill="#0c0c0c" stroke="#1c1c1c"/>
+  <text class="h" x="360" y="38" text-anchor="middle">Tailwind 엔진 = 생성 + 리셋</text>
+
+  <!-- 생성 -->
+  <rect class="card" x="30" y="58" width="320" height="356" rx="14"/>
+  <text class="h" x="50" y="90">① 생성</text>
+  <text class="s" x="50" y="112">JIT 스캔 + @source</text>
+
+  <text class="rl" x="50" y="150">증상</text><text class="tx" x="100" y="150">컴포넌트가 통째로 무스타일</text>
+  <text class="pl" x="50" y="182">원인</text><text class="tx" x="100" y="182">node_modules 심링크는 스캔 제외</text>
+  <text class="gl" x="50" y="214">해결</text><text class="tx" x="100" y="214">@source 로 경로를 직접 등록</text>
+
+  <line x1="50" y1="238" x2="330" y2="238" stroke="#1f1f1f" stroke-width="1.5"/>
+  <text class="m" x="50" y="274" fill="#7ee0a1">✓ src/**</text><text class="s" x="200" y="274">스캔됨</text>
+  <text class="m" x="50" y="310" fill="#ff8a8a">✕ node_modules/@spoon/*</text><text class="s" x="240" y="310">클래스 없음 취급</text>
+  <text class="m" x="50" y="346" fill="#b7acfc">+ @source "…"</text><text class="s" x="200" y="346">다시 스캔됨</text>
+  <text class="s" x="50" y="386">typecheck 와 test 는 CSS 생성 여부를 안 봄</text>
+
+  <!-- 리셋 -->
+  <rect class="card" x="370" y="58" width="320" height="356" rx="14"/>
+  <text class="h" x="390" y="90">② 리셋</text>
+  <text class="s" x="390" y="112">Preflight (border-box)</text>
+
+  <text class="rl" x="390" y="150">증상</text><text class="tx" x="440" y="150">w-full + padding 이 넘쳐 터짐</text>
+  <text class="pl" x="390" y="182">원인</text><text class="tx" x="440" y="182">Preflight 생략, content-box 로 남음</text>
+  <text class="gl" x="390" y="214">해결</text><text class="tx" x="440" y="214">border-box 보장, 조합 피하기</text>
+
+  <line x1="390" y1="238" x2="670" y2="238" stroke="#1f1f1f" stroke-width="1.5"/>
+
+  <text class="s" x="390" y="264">content-box</text>
+  <rect x="390" y="274" width="240" height="24" rx="4" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="390" y="274" width="268" height="24" rx="4" fill="#ff8a8a" fill-opacity="0.25" stroke="#ff8a8a" stroke-width="1.5"/>
+  <text class="m" x="520" y="291" text-anchor="middle" fill="#ff8a8a">넘침</text>
+
+  <text class="s" x="390" y="332">border-box</text>
+  <rect x="390" y="342" width="240" height="24" rx="4" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="390" y="342" width="240" height="24" rx="4" fill="#7ee0a1" fill-opacity="0.22" stroke="#7ee0a1" stroke-width="1.5"/>
+  <text class="m" x="510" y="359" text-anchor="middle" fill="#7ee0a1">딱 맞음</text>
+  <text class="s" x="390" y="394">점선은 부모 컨테이너 폭</text>
+</svg>

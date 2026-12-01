@@ -46,6 +46,8 @@ Next.js는 `'use client'` 가 붙은 파일 **전체**를 Client Reference Modul
 - `dehydrate(queryClient)` 에 데이터가 없음 → HTML에도 데이터 없음
 - 클라이언트에서 다시 fetch → 깜빡임 발생, SSR한 의미가 사라짐
 
+![use client 파일에 서버 함수가 있을 때와 prefetch 파일에 직접 정의했을 때의 차이](/img/blog/use-client-prefetch.svg)
+
 ## 해결
 
 서버에서 돌아야 하는 함수는 `'use client'` 파일과 분리하면 됩니다. prefetch 파일 안에서 직접 정의하는 게 제일 명확했어요.

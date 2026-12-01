@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-label="맥에서 크로미엄은 프레임을 코어 애니메이션에 직행시켜 스팀 훅이 보는 제출 호출이 0건이다. 창 맨 위에 투명 CAMetalLayer를 얹어 presentDrawable을 직접 호출하면 스팀이 게임을 알아본다.">
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8a8a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7ee0a1"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9e9e9e"/></marker>
+    <style>
+      text{font-family:'Apple SD Gothic Neo','Noto Sans KR','Pretendard',system-ui,sans-serif}
+      .box{fill:#111;stroke:#444;stroke-width:1.5}
+      .badbox{fill:#1c1111;stroke:#ff8a8a;stroke-width:1.8}
+      .goodbox{fill:#101c14;stroke:#7ee0a1;stroke-width:1.8}
+      .chip{fill:#16131f;stroke:#b7acfc;stroke-width:1.5}
+      .t{fill:#fff;font-size:15px;font-weight:700}
+      .s{fill:#9e9e9e;font-size:13px}
+      .m{fill:#d6e9eb;font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+      .rl{fill:#ff8a8a;font-size:15px;font-weight:800}
+      .gl{fill:#7ee0a1;font-size:15px;font-weight:800}
+      .pt{fill:#b7acfc;font-size:13.5px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="720" height="410" rx="14" fill="#0c0c0c" stroke="#1c1c1c"/>
+
+  <text class="rl" x="30" y="40">Before</text>
+  <rect class="box" x="30" y="56" width="190" height="90" rx="12"/>
+  <text class="t" x="125" y="94" text-anchor="middle">Chromium</text>
+  <text class="s" x="125" y="118" text-anchor="middle">IOSurface 에 그림</text>
+
+  <rect class="box" x="265" y="56" width="190" height="90" rx="12"/>
+  <text class="m" x="360" y="88" text-anchor="middle">CALayerHost</text>
+  <text class="s" x="360" y="112" text-anchor="middle">코어 애니메이션에</text>
+  <text class="s" x="360" y="130" text-anchor="middle">레이어째 직행</text>
+
+  <rect class="badbox" x="500" y="56" width="190" height="90" rx="12"/>
+  <text class="t" x="595" y="88" text-anchor="middle">스팀 훅</text>
+  <text class="s" x="595" y="112" text-anchor="middle">제출 호출 0건</text>
+  <text class="s" x="595" y="130" text-anchor="middle">게임을 못 알아봄</text>
+
+  <line x1="220" y1="101" x2="263" y2="101" stroke="#9e9e9e" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="455" y1="101" x2="498" y2="101" stroke="#ff8a8a" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#r)"/>
+
+  <line x1="30" y1="176" x2="690" y2="176" stroke="#1f1f1f" stroke-width="1.5"/>
+
+  <text class="gl" x="30" y="212">After</text>
+  <rect class="box" x="30" y="228" width="190" height="90" rx="12"/>
+  <text class="t" x="125" y="262" text-anchor="middle">투명 CAMetalLayer</text>
+  <text class="s" x="125" y="286" text-anchor="middle">창 맨 위, 60Hz</text>
+  <text class="s" x="125" y="304" text-anchor="middle">빈 프레임</text>
+
+  <rect class="box" x="265" y="228" width="190" height="90" rx="12"/>
+  <text class="m" x="360" y="268" text-anchor="middle">presentDrawable:</text>
+  <text class="s" x="360" y="294" text-anchor="middle">우리가 직접 제출</text>
+
+  <rect class="goodbox" x="500" y="228" width="190" height="90" rx="12"/>
+  <text class="t" x="595" y="262" text-anchor="middle">스팀 훅</text>
+  <text class="s" x="595" y="286" text-anchor="middle">제출 감지</text>
+  <text class="s" x="595" y="304" text-anchor="middle">Shift+Tab 오버레이 열림</text>
+
+  <line x1="220" y1="273" x2="263" y2="273" stroke="#7ee0a1" stroke-width="1.8" marker-end="url(#g)"/>
+  <line x1="455" y1="273" x2="498" y2="273" stroke="#7ee0a1" stroke-width="1.8" marker-end="url(#g)"/>
+
+  <rect class="chip" x="30" y="348" width="208" height="38" rx="19"/>
+  <text class="pt" x="134" y="372" text-anchor="middle">클릭은 아래로 통과</text>
+  <rect class="chip" x="256" y="348" width="208" height="38" rx="19"/>
+  <text class="pt" x="360" y="372" text-anchor="middle">키보드 포커스 안 가져감</text>
+  <rect class="chip" x="482" y="348" width="208" height="38" rx="19"/>
+  <text class="pt" x="586" y="372" text-anchor="middle">메인 스레드 안 막음</text>
+</svg>

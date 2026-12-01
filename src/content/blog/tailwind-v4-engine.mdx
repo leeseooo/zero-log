@@ -50,6 +50,8 @@ Tailwind v4는 소스 파일을 **plain text로 스캔**해서, 클래스처럼 
 
 정리하고 나니 두 버그가 사실 하나의 이야기더라고요.
 
+![Tailwind 엔진을 생성과 리셋 두 단계로 묶은 그림](/img/blog/tailwind-generate-reset.svg)
+
 > **Tailwind 엔진 = 생성(JIT 스캔 · `@source`) + 리셋(Preflight · border-box)**
 
 - **무스타일** = 생성 단계 누락 (스캔이 안 돼서 CSS 자체가 없음)

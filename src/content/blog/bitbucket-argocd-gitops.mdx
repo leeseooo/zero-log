@@ -9,6 +9,8 @@ draft: false
 
 Bitbucket Pipelines → ArgoCD(GitOps)로 운영 서버에 배포되는 흐름을 뜯어봤어요. 처음엔 파이프라인이 서버에 직접 뭔가 꽂는 줄 알았는데, 실제론 전혀 아니더라고요.
 
+![파이프라인은 장부에 태그만 적고, ArgoCD가 장부를 보고 서버를 맞추는 흐름](/img/blog/gitops-flow.svg)
+
 ## 배포 핵심 흐름 (4 스텝)
 
 ```yaml

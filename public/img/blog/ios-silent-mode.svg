@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-label="무음 스위치를 켜면 Web Audio만 쓰는 게임은 소리가 꺼진다. audioSession type을 playback으로 바꾸는 1차 해결은 iOS 27에서 부족했고, 소리 없는 짧은 WAV를 audio로 반복 재생해 두면 페이지가 음악 재생으로 취급되어 소리가 난다.">
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8a8a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7ee0a1"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b7acfc"/></marker>
+    <style>
+      text{font-family:'Apple SD Gothic Neo','Noto Sans KR','Pretendard',system-ui,sans-serif}
+      .box{fill:#111;stroke:#444;stroke-width:1.5}
+      .badbox{fill:#1c1111;stroke:#ff8a8a;stroke-width:1.8}
+      .goodbox{fill:#101c14;stroke:#7ee0a1;stroke-width:1.8}
+      .t{fill:#fff;font-size:15px;font-weight:700}
+      .s{fill:#9e9e9e;font-size:13px}
+      .m{fill:#d6e9eb;font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+      .rl{fill:#ff8a8a;font-size:15px;font-weight:800}
+      .gl{fill:#7ee0a1;font-size:15px;font-weight:800}
+      .pl{fill:#b7acfc;font-size:15px;font-weight:800}
+    </style>
+  </defs>
+  <rect width="720" height="430" rx="14" fill="#0c0c0c" stroke="#1c1c1c"/>
+
+  <!-- 1 -->
+  <text class="rl" x="30" y="34">① 문제</text>
+  <rect class="box" x="30" y="48" width="190" height="84" rx="12"/>
+  <text class="t" x="125" y="84" text-anchor="middle">무음 스위치 ON</text>
+  <text class="s" x="125" y="108" text-anchor="middle">iPhone</text>
+  <rect class="box" x="265" y="48" width="190" height="84" rx="12"/>
+  <text class="t" x="360" y="84" text-anchor="middle">Web Audio 만 사용</text>
+  <text class="s" x="360" y="108" text-anchor="middle">배경 소음으로 분류</text>
+  <rect class="badbox" x="500" y="48" width="190" height="84" rx="12"/>
+  <text class="t" x="595" y="96" text-anchor="middle">소리 꺼짐</text>
+  <line x1="220" y1="90" x2="263" y2="90" stroke="#ff8a8a" stroke-width="1.8" marker-end="url(#r)"/>
+  <line x1="455" y1="90" x2="498" y2="90" stroke="#ff8a8a" stroke-width="1.8" marker-end="url(#r)"/>
+
+  <line x1="30" y1="154" x2="690" y2="154" stroke="#1f1f1f" stroke-width="1.5"/>
+
+  <!-- 2 -->
+  <text class="pl" x="30" y="186">② 1차 해결 (iOS 27 에서는 부족)</text>
+  <rect class="box" x="30" y="200" width="190" height="84" rx="12"/>
+  <text class="m" x="125" y="234" text-anchor="middle">audioSession.type</text>
+  <text class="m" x="125" y="256" text-anchor="middle">= 'playback'</text>
+  <rect class="box" x="265" y="200" width="190" height="84" rx="12"/>
+  <text class="t" x="360" y="236" text-anchor="middle">음악 앱처럼 취급</text>
+  <text class="s" x="360" y="260" text-anchor="middle">배경 소음이 아닌 본방송</text>
+  <rect class="badbox" x="500" y="200" width="190" height="84" rx="12"/>
+  <text class="t" x="595" y="238" text-anchor="middle">Web Audio 만이면</text>
+  <text class="t" x="595" y="260" text-anchor="middle">여전히 꺼짐</text>
+  <line x1="220" y1="242" x2="263" y2="242" stroke="#b7acfc" stroke-width="1.8" marker-end="url(#p)"/>
+  <line x1="455" y1="242" x2="498" y2="242" stroke="#b7acfc" stroke-width="1.8" marker-end="url(#p)"/>
+
+  <line x1="30" y1="306" x2="690" y2="306" stroke="#1f1f1f" stroke-width="1.5"/>
+
+  <!-- 3 -->
+  <text class="gl" x="30" y="338">③ 소리 없는 audio 를 틀어 둠</text>
+  <rect class="box" x="30" y="352" width="190" height="62" rx="12"/>
+  <text class="t" x="125" y="378" text-anchor="middle">무음 WAV 0.5초</text>
+  <text class="s" x="125" y="398" text-anchor="middle">loop 재생</text>
+  <rect class="box" x="265" y="352" width="190" height="62" rx="12"/>
+  <text class="t" x="360" y="378" text-anchor="middle">소리 나는 audio 로</text>
+  <text class="s" x="360" y="398" text-anchor="middle">페이지 전체가 음악 재생</text>
+  <rect class="goodbox" x="500" y="352" width="190" height="62" rx="12"/>
+  <text class="t" x="595" y="389" text-anchor="middle">게임 소리 남</text>
+  <line x1="220" y1="383" x2="263" y2="383" stroke="#7ee0a1" stroke-width="1.8" marker-end="url(#g)"/>
+  <line x1="455" y1="383" x2="498" y2="383" stroke="#7ee0a1" stroke-width="1.8" marker-end="url(#g)"/>
+</svg>

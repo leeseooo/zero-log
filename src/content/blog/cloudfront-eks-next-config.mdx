@@ -11,6 +11,8 @@ draft: false
 
 기존 서버에서 신규 EKS 서버로 트래픽을 **점진적으로 이전(Strangler Pattern)** 하는 중이었어요. CloudFront(CDN)에서 특정 경로(여기선 `/_next_new/*` 로 부를게요)를 신규 EKS 앱으로 연결하도록 설정해뒀는데, 그러면 Next.js 앱 안의 정적 리소스 호출 경로도 그 규칙에 맞게 바꿔줘야 했어요.
 
+![CloudFront가 경로별로 기존 서버와 신규 EKS로 나누는 그림과 400 에러 함정](/img/blog/cloudfront-routing.svg)
+
 ## 무엇을 맞췄나
 
 `_next` 로 시작하는 정적 리소스(JS, CSS, 이미지)가 CloudFront Behavior 규칙을 타고 곧장 신규 앱(EKS)으로 직결되게 하려고 `next.config.ts` 를 손봤어요.

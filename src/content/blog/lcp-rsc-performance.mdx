@@ -34,6 +34,8 @@ page.tsx (RSC)
 
 최상위 컴포넌트부터 자식이 전부 `'use client'` 였어요. 그래서 **초기 서버 HTML에는 `<img>` 태그 자체가 없었습니다.** 브라우저는 `JS 다운로드 → 파싱 → hydration` 이 다 끝난 뒤에야 이미지를 요청할 수 있었고, 이게 LCP를 수십 초로 밀어낸 범인이었어요.
 
+![use client 전체일 때와 RSC 전환 후의 로딩 순서와 LCP 비교](/img/blog/lcp-waterfall.svg)
+
 ## 해결: RSC로 렌더 범위 되찾기
 
 Claude Code랑 티키타카하면서 `/lighthouse-audit` 으로 원인을 좁히고, 몇 가지 옵션 중 **RSC 전환**을 골랐어요. 핵심 변경은 다섯 가지였습니다.

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" aria-label="Bitbucket Pipeline은 GitOps 레포에 이미지 태그만 기록하고, ArgoCD가 그 변경을 감지해 운영 서버를 맞춘다. 파이프라인이 서버에 직접 배포하지는 않는다.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9e9e9e"/>
+    </marker>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b7acfc"/>
+    </marker>
+    <style>
+      text{font-family:'Apple SD Gothic Neo','Noto Sans KR','Pretendard',system-ui,sans-serif}
+      .box{fill:#111;stroke:#444;stroke-width:1.5}
+      .hot{fill:#16131f;stroke:#b7acfc;stroke-width:1.8}
+      .t{fill:#fff;font-size:16px;font-weight:700}
+      .s{fill:#9e9e9e;font-size:13px}
+      .n{fill:#b7acfc;font-size:13px;font-weight:700}
+      .bad{fill:#ff8a8a;font-size:13px;font-weight:700}
+      .ln{stroke:#9e9e9e;stroke-width:1.8;fill:none}
+    </style>
+  </defs>
+  <rect width="720" height="350" rx="14" fill="#0c0c0c" stroke="#1c1c1c"/>
+
+  <!-- 1 Pipeline -->
+  <rect class="box" x="28" y="52" width="190" height="86" rx="12"/>
+  <text class="t" x="123" y="86" text-anchor="middle">Bitbucket Pipeline</text>
+  <text class="s" x="123" y="110" text-anchor="middle">새 이미지 태그만 적음</text>
+
+  <!-- 2 Git 장부 -->
+  <rect class="hot" x="265" y="52" width="190" height="86" rx="12"/>
+  <text class="t" x="360" y="86" text-anchor="middle">GitOps 레포</text>
+  <text class="s" x="360" y="110" text-anchor="middle">설정 장부</text>
+
+  <!-- 3 ArgoCD -->
+  <rect class="box" x="502" y="52" width="190" height="86" rx="12"/>
+  <text class="t" x="597" y="86" text-anchor="middle">ArgoCD</text>
+  <text class="s" x="597" y="110" text-anchor="middle">장부를 계속 지켜봄</text>
+
+  <!-- 4 운영 서버 -->
+  <rect class="box" x="502" y="236" width="190" height="86" rx="12"/>
+  <text class="t" x="597" y="270" text-anchor="middle">운영 서버 (K8s)</text>
+  <text class="s" x="597" y="294" text-anchor="middle">장부와 똑같이 맞춤</text>
+
+  <!-- arrows -->
+  <line class="ln" x1="218" y1="95" x2="263" y2="95" marker-end="url(#p)" stroke="#b7acfc"/>
+  <text class="n" x="240" y="44" text-anchor="middle">① 기록</text>
+
+  <line class="ln" x1="502" y1="95" x2="457" y2="95" marker-end="url(#p)" stroke="#b7acfc"/>
+  <text class="n" x="480" y="44" text-anchor="middle">② 감지</text>
+
+  <line class="ln" x1="597" y1="138" x2="597" y2="234" marker-end="url(#p)" stroke="#b7acfc"/>
+  <text class="n" x="611" y="192">③ Sync</text>
+
+  <!-- 직접 배포 안 함 -->
+  <path d="M123 138 V279 H500" fill="none" stroke="#ff8a8a" stroke-width="1.8" stroke-dasharray="6 6"/>
+  <g transform="translate(300 279)">
+    <circle r="13" fill="#0c0c0c" stroke="#ff8a8a" stroke-width="1.8"/>
+    <path d="M-5 -5L5 5M5 -5L-5 5" stroke="#ff8a8a" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text class="bad" x="123" y="312">서버에 직접 복사하지 않음</text>
+</svg>
