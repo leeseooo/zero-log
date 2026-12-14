@@ -1,13 +1,13 @@
 ---
 title: "배포 파이프라인은 서버에 파일을 복사하지 않는다 — GitOps 이해하기"
-description: "Bitbucket Pipeline이 서버에 직접 배포하는 줄 알았는데, 알고 보니 ArgoCD가 바라보는 '설정 장부(Git)'를 업데이트할 뿐이었어요. GitOps 흐름을 뜯어본 정리."
+description: "Bitbucket Pipeline이 서버에 직접 배포하는 줄 알았는데, 알고 보니 ArgoCD가 바라보는 '설정 장부(Git)'를 업데이트할 뿐이었다. GitOps 흐름을 뜯어본 정리."
 category: retro
 tags: ["CI/CD", "ArgoCD", "GitOps", "Bitbucket", "Kubernetes"]
 date: 2026-04-28
 draft: false
 ---
 
-Bitbucket Pipelines → ArgoCD(GitOps)로 운영 서버에 배포되는 흐름을 뜯어봤어요. 처음엔 파이프라인이 서버에 직접 뭔가 꽂는 줄 알았는데, 실제론 전혀 아니더라고요.
+Bitbucket Pipelines → ArgoCD(GitOps)로 운영 서버에 배포되는 흐름을 뜯어봤다. 처음엔 파이프라인이 서버에 직접 뭔가 꽂는 줄 알았는데, 실제론 전혀 아니더라.
 
 ![파이프라인은 장부에 태그만 적고, ArgoCD가 장부를 보고 서버를 맞추는 흐름](/img/blog/gitops-flow.svg)
 
@@ -45,8 +45,8 @@ Bitbucket Pipelines → ArgoCD(GitOps)로 운영 서버에 배포되는 흐름�
 
 ## 깨달음
 
-가장 크게 와닿은 지점이에요.
+가장 크게 와닿은 지점이다.
 
 > 배포 파이프라인이 서버에 파일을 직접 복사하는 게 아니라, **ArgoCD가 바라보는 '설정 장부(Git)'를 업데이트**함으로써 간접적으로 배포가 완성된다.
 
-Bitbucket Pipeline은 "장부에 새 이미지 태그를 적는" 역할만 하고, 실제 서버 상태를 Git과 일치시키는 건 ArgoCD 몫이에요. `clone: enabled: false` 가 왜 있는지도 이걸 알고 나니 납득됐어요 — 소스를 만질 일이 없으니까요. "배포 = 서버에 직접 뭔가 한다"는 감각을 "배포 = 원하는 상태를 Git에 선언한다"로 바꾸니 전체 그림이 열렸습니다.
+Bitbucket Pipeline은 "장부에 새 이미지 태그를 적는" 역할만 하고, 실제 서버 상태를 Git과 일치시키는 건 ArgoCD 몫이다. `clone: enabled: false` 가 왜 있는지도 이걸 알고 나니 납득됐다 — 소스를 만질 일이 없기 때문이다. "배포 = 서버에 직접 뭔가 한다"는 감각을 "배포 = 원하는 상태를 Git에 선언한다"로 바꾸니 전체 그림이 열렸다.

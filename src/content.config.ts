@@ -12,6 +12,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     date: z.coerce.date(),
     draft: z.boolean().default(false),
+    // 목록 맨 위에 고정할 글. 숫자가 작을수록 위에 온다. 없으면 고정 안 함.
+    pinned: z.number().int().positive().optional(),
   }),
 });
 
